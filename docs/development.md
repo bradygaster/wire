@@ -961,7 +961,7 @@ is not a pass. Autopilot can prompt the agent to finish on a later turn; in that
 case the reply should stand on its own and the summary should not repeat it.
 
 Users install from the marketplace in `.github/plugin/marketplace.json`
-([Use WIRE in GitHub Copilot](copilot-plugin.md#install-and-turn-on)). Its entry
+([Use WIRE in GitHub Copilot](copilot-plugin.md#install)). Its entry
 pins the plugin to a release tag, and the plugin's version matches that release,
 so Copilot's **Update** installs exactly the released plugin. Both files are set
 when a version is released; see
