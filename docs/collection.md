@@ -112,7 +112,8 @@ home directory of the user running WIRE: `data.db` and `session-state`.
   database**, filtered to `data.db` on Windows, and a folder for **Chat history
   folder**. The browser sends only which field to fill, never a path to list.
   WIRE uses the Windows dialogs, and Zenity on Linux (WSL included) when a
-  graphical display is available. The Linux chooser hasn't been verified
+  graphical display is available. On macOS the chooser opens at `~/.copilot`
+  (when it exists) with hidden items shown. The Linux chooser hasn't been verified
   interactively yet. Without a usable chooser,
   Settings says so and the typed path still works. A chosen path fills the
   draft; it doesn't approve or read anything until **Approve and switch
