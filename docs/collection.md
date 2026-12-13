@@ -48,10 +48,14 @@ The default data folder follows the environment running Node.js:
 | Windows with `LOCALAPPDATA` set | `%LOCALAPPDATA%\WorkIQEvidence\data` |
 | Linux or Linux Node in WSL, with `LOCALAPPDATA` unset | `~/.local/share/WorkIQEvidence/data` |
 | macOS, with `LOCALAPPDATA` unset | `~/Library/Application Support/WorkIQEvidence/data` |
+| macOS, `LOCALAPPDATA` unset, only a legacy store present | `~/.local/share/WorkIQEvidence/data` |
 
 WIRE uses `LOCALAPPDATA` when set; otherwise `~/Library/Application Support`
 on macOS and `.local/share` under the home directory on Linux and WSL. In WSL,
 that's the Linux user's home, not the Windows profile.
+On macOS, if a store already exists at `~/.local/share/WorkIQEvidence/data` and
+none exists under `~/Library/Application Support`, WIRE keeps using the legacy
+store. It only checks for the folder; nothing is moved.
 WIRE doesn't fully support macOS.
 
 <!-- macos-support:end -->
