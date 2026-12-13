@@ -1034,6 +1034,11 @@ npm run test:files -- tests/search/search-text.test.mjs
   runner options in `--test-*=value` form, for example
   `--test-name-pattern=<pattern>`.
 - Use `npm test` for the default suite when a change needs broader coverage.
+- GitHub Actions (`.github/workflows/ci.yml`) runs on pull requests and pushes
+  to `main`. Its build job runs `npm run check`, `npm run typecheck` and
+  `npm run build`; its test job installs Playwright Chromium and runs
+  `npm test`. It is separate from the optional release workflow example and does
+  not prepare or publish a release.
 - In your pull request, describe the scenario you checked and any failures or
   skips.
 
