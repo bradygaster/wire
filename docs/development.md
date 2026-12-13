@@ -1248,7 +1248,12 @@ npx playwright install chromium
 
 This is an optional browser download. HTML, JSON and Markdown don't need it. If
 neither Chromium nor Edge can start, Save names both; install either one, or
-deselect PDF and prepare the report again.
+deselect PDF and prepare the report again. Save's message also ends with the
+first line of Chromium's launch error.
+
+Chromium runs sandboxed by default. On a computer that can't start the sandbox,
+such as a container without user namespaces, set `WIRE_PDF_NO_SANDBOX=1` to
+launch without it. Use this only for trusted local content.
 
 Saved-PDF reading uses PDF.js locally and doesn't need Chromium. It reads the
 text layer, not OCR; no remote conversion service is used.
