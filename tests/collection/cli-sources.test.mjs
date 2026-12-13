@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { appendFile, mkdtemp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { detectWslCli, discoverCliRoster, isManagedCliWorkIq, passwdHome, qualifiedSessionId, rawSessionId, sessionOrigin } from "../../lib/cli-sources.mjs";
+import { detectCliSources, detectWslCli, discoverCliRoster, isManagedCliWorkIq, passwdHome, qualifiedSessionId, rawSessionId, sessionOrigin } from "../../lib/cli-sources.mjs";
 import { selectExportSnapshot } from "../../lib/export-selection.mjs";
 import { loadBoardState } from "../../lib/store.mjs";
 import { currentStatePayload } from "../../lib/server.mjs";
@@ -150,6 +150,22 @@ test("a shared folder gives the CLI only chats the app doesn't list and the CLI 
     const paused = await discoverCliRoster("cli-wsl", { sessionRoot: root, paused: true }, app, {});
     assert.equal(paused.state, "paused");
     assert.equal(paused.roster.length, 0);
+});
+
+test("the CLI folder is shared with the app only when its path equals the app's, compared by the host's rules", async t => {
+    const home = await mkdtemp(path.join(os.tmpdir(), "wire-shared-"));
+    t.after(() => rm(home, { recursive: true, force: true }));
+    const root = path.join(home, "session-state");
+    await mkdir(root);
+    await writeFile(path.join(home, "command-history-state.json"), "{}");
+    const env = { COPILOT_HOME: home };
+    assert.equal((await detectCliSources({ env, appSessionRoot: root }))[os.release().match(/microsoft/i) ? "cli-wsl" : "cli-windows"]?.sharedWithApp, true);
+    const other = await detectCliSources({ env, appSessionRoot: path.join(home, "elsewhere") });
+    assert.equal(Object.values(other)[0].sharedWithApp, undefined);
+    if (process.platform !== "win32") {
+        const recased = await detectCliSources({ env, appSessionRoot: root.toUpperCase() });
+        assert.equal(Object.values(recased)[0].sharedWithApp, undefined);
+    }
 });
 
 test("WSL detection reads only a running distribution, at its default user's home", async () => {
