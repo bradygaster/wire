@@ -39,4 +39,6 @@ jobs:
           cache: npm
       - run: npm ci --no-audit --no-fund
       - run: npx playwright install --with-deps chromium
-      - run: npm test
+      - run: npm run build
+      # Same suite as `npm test`, with a per-test timeout so a hung test fails instead of stalling the job.
+      - run: node --test --test-timeout=300000 "tests/**/*.test.mjs" web/*.test.mjs web/frontend/*.test.ts
